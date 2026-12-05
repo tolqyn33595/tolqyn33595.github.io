@@ -1,0 +1,290 @@
+{
+  "members": [
+    {
+      "id": "mentor-gaukhar-taspolatova",
+      "name": {
+        "en": "Gaukhar Taspolatova",
+        "kk": "Гаухар Тасполатова",
+        "ru": "Гаухар Тасполатова"
+      },
+      "role": { "en": "Team mentor", "kk": "Ментор", "ru": "Ментор команды" },
+      "bio": "",
+      "photo": "/images/team/mentor-gaukhar-taspolatova.jpeg",
+      "captain": false,
+      "mentor": true
+    },
+    {
+      "id": "mentor-samal",
+      "name": { "en": "Samal", "kk": "Самал", "ru": "Самал" },
+      "role": { "en": "Team mentor", "kk": "Ментор", "ru": "Ментор команды" },
+      "bio": "",
+      "photo": "/images/team/mentor-samal.jpeg",
+      "captain": false,
+      "mentor": true
+    },
+    {
+      "id": "captain",
+      "name": {
+        "en": "Akniyet Tulkibay",
+        "kk": "Тұлкібай Ақниет",
+        "ru": "Акниет Тулкибай"
+      },
+      "role": { "en": "Captain", "kk": "Капитан", "ru": "Капитан" },
+      "bio": "",
+      "photo": "/images/team/tulkibay-akniet.jpeg",
+      "captain": true
+    },
+    {
+      "id": "timurkhan-tamirlan",
+      "name": {
+        "en": "Tamirlan Timurkhan",
+        "kk": "Тимурхан Тамирлан",
+        "ru": "Тимурхан Тамирлан"
+      },
+      "role": {
+        "en": "Head engineer",
+        "kk": "Бас инженер",
+        "ru": "Главный инженер"
+      },
+      "bio": "",
+      "photo": "/images/team/timurkhan-tamirlan.jpeg",
+      "captain": false
+    },
+    {
+      "id": "churchitbaeva-aknur",
+      "name": {
+        "en": "Aknur Churchitbaeva",
+        "kk": "Чурчитбаева Ақнұр",
+        "ru": "Чурчитбаева Акнур"
+      },
+      "role": {
+        "en": "Coder · Inspire",
+        "kk": "Кодер · Инспайр",
+        "ru": "Кодер · Инспайр"
+      },
+      "bio": "",
+      "photo": "/images/team/churchitbaeva-aknur.jpeg",
+      "captain": false
+    },
+    {
+      "id": "ismagul-asem",
+      "name": {
+        "en": "Asem Ismagul",
+        "kk": "Исмағұл Асем",
+        "ru": "Исмагул Асем"
+      },
+      "role": {
+        "en": "Social media · Engineer",
+        "kk": "SMM · Инженер",
+        "ru": "SMM · Инженер"
+      },
+      "bio": "",
+      "photo": "/images/team/ismagul-asem.jpeg",
+      "captain": false
+    },
+    {
+      "id": "bakyt-akniet",
+      "name": {
+        "en": "Akniet Bakytt",
+        "kk": "Бақыт Ақниет",
+        "ru": "Бакыт Акниет"
+      },
+      "role": { "en": "Coder", "kk": "Кодер", "ru": "Кодер" },
+      "bio": "",
+      "photo": "/images/team/bakyt-akniet.jpeg",
+      "captain": false
+    },
+    {
+      "id": "bolat-kausar",
+      "name": {
+        "en": "Kausar Bolat",
+        "kk": "Болат Каусар",
+        "ru": "Болат Каусар"
+      },
+      "role": {
+        "en": "Inspire · Manager",
+        "kk": "Инспайр · Менеджер",
+        "ru": "Инспайр · Менеджер"
+      },
+      "bio": "",
+      "photo": "/images/team/bolat-kausar.jpeg",
+      "captain": false
+    },
+    {
+      "id": "bekbolkyzy-nazym",
+      "name": {
+        "en": "Nazym Bekbolkyzy",
+        "kk": "Бекболқызы Назым",
+        "ru": "Бекболкызы Назым"
+      },
+      "role": { "en": "Engineer", "kk": "Инженер", "ru": "Инженер" },
+      "bio": "",
+      "photo": "/images/team/bekbolkyzy-nazym.jpeg",
+      "captain": false
+    },
+    {
+      "id": "zhappar-aisultan",
+      "name": {
+        "en": "Aisultan Zhappar",
+        "kk": "Жаппар Айсултан",
+        "ru": "Жаппар Айсултан"
+      },
+      "role": { "en": "Outreach", "kk": "Аутрич", "ru": "Аутрич" },
+      "bio": "",
+      "photo": "/images/team/zhappar-aisultan.jpeg",
+      "captain": false
+    },
+    {
+      "id": "bolat-akhmet",
+      "name": { "en": "Akmet Bolat", "kk": "Болат Ахмет", "ru": "Болат Ахмет" },
+      "role": { "en": "Engineer", "kk": "Инженер", "ru": "Инженер" },
+      "bio": "",
+      "photo": "/images/team/bolat-akhmet.jpeg",
+      "captain": false
+    }
+  ],
+  "awards": [
+    {
+      "id": "la-championship-quota-2026",
+      "title": "Los Angeles Championship 2026",
+      "event": "Digital Urpaq Ayagoz",
+      "year": "2026",
+      "placement": { "en": "Quota", "kk": "Квота", "ru": "Квота" },
+      "description": "",
+      "certificate": "/awards/la-championship-quota-2026.webp"
+    },
+    {
+      "id": "control-winner-ladies-first-2026",
+      "title": "Control Award",
+      "event": "Ladies FIRST Regional",
+      "year": "2026",
+      "placement": { "en": "Winner", "kk": "Жеңімпаз", "ru": "Победитель" },
+      "description": "",
+      "certificate": "/awards/control-winner-ladies-first-2026.webp"
+    },
+    {
+      "id": "reach-winner-daryn-2026",
+      "title": "Reach Award",
+      "event": "Daryn Robotics Cup",
+      "year": "2026",
+      "placement": { "en": "Winner", "kk": "Жеңімпаз", "ru": "Победитель" },
+      "description": "",
+      "certificate": "/awards/reach-winner-daryn-2026.webp"
+    },
+    {
+      "id": "finalist-captain-digital-urpaq-2026",
+      "title": "Finalist Alliance Captain",
+      "event": "Digital Urpaq Ayagoz",
+      "year": "2026",
+      "placement": { "en": "Finalist", "kk": "Финалист", "ru": "Финалист" },
+      "description": "",
+      "certificate": "/awards/finalist-captain-digital-urpaq-2026.webp"
+    },
+    {
+      "id": "finalist-captain-daryn-2026",
+      "title": "Finalist Alliance Captain Award",
+      "event": "Daryn Robotics Cup",
+      "year": "2026",
+      "placement": { "en": "Finalist", "kk": "Финалист", "ru": "Финалист" },
+      "description": "",
+      "certificate": "/awards/finalist-captain-daryn-2026.webp"
+    },
+    {
+      "id": "design-2nd-lepsi-fest-2026",
+      "title": "Design Award",
+      "event": "Lepsi Fest",
+      "year": "2026",
+      "placement": { "en": "2nd place", "kk": "2-орын", "ru": "2-е место" },
+      "description": "",
+      "certificate": "/awards/design-2nd-lepsi-fest-2026.webp"
+    },
+    {
+      "id": "sustain-2nd-bilim-shyny-2026",
+      "title": "Sustain Award",
+      "event": "Bilim Shyny FIRST Off-Season",
+      "year": "2026",
+      "placement": { "en": "2nd place", "kk": "2-орын", "ru": "2-е место" },
+      "description": "",
+      "certificate": "/awards/sustain-2nd-bilim-shyny-2026.webp"
+    }
+  ],
+  "outreach": [
+    {
+      "id": "stem-initiatives",
+      "tag": { "en": "STEM initiatives", "kk": "STEM бастамалары", "ru": "STEM-инициативы" },
+      "title": { "en": "STEM Initiatives", "kk": "STEM бастамалары", "ru": "STEM-инициативы" },
+      "text": { "en": "Our team promotes STEM education by organizing educational events, interactive lessons and practical activities. We introduce students to robotics, engineering and modern technologies while helping them discover abilities and technical interests.", "kk": "Біздің команда STEM-білімді насихаттап, оқу іс-шаралары, интерактивті сабақтар мен практикалық жаттығулар ұйымдастырады. Оқушыларға робототехника, инженерия және заманауи технологияларды таныстырып, олардың қабілеті мен қызығушылығын ашуға көмектесеміз.", "ru": "Мы популяризируем STEM-образование через образовательные мероприятия, интерактивные занятия и практические активности. Мы знакомим школьников с робототехникой, инженерией и современными технологиями, помогая раскрыть способности и технические интересы." },
+      "points": [
+        { "en": "Educational events and interactive lessons", "kk": "Білім беру іс-шаралары және интерактивті сабақтар", "ru": "Образовательные мероприятия и интерактивные занятия" },
+        { "en": "Practical robotics and engineering activities", "kk": "Практикалық робототехника және инженериялық іс-шаралар", "ru": "Практические занятия по робототехнике и инженерии" },
+        { "en": "Making STEM education accessible", "kk": "STEM-білімді қолжетімді ету", "ru": "Делаем STEM-образование доступнее" }
+      ]
+    },
+    {
+      "id": "girls-in-stem",
+      "tag": { "en": "Girls in STEM", "kk": "STEM-дегі қыздар", "ru": "Девушки в STEM" },
+      "title": { "en": "Girls in STEM", "kk": "STEM-дегі қыздар", "ru": "Девушки в STEM" },
+      "text": { "en": "We organized an event for approximately 30 girls interested in robotics and engineering. Participants learned robotics fundamentals, were introduced to programming and received practical STEM experience.", "kk": "Робототехника мен инженерияға қызығушылық танытқан шамамен 30 қызға арналған іс-шара ұйымдастырдық. Қатысушылар робототехника негіздерін үйреніп, бағдарламалаумен танысып, практикалық STEM-тәжірибе алды.", "ru": "Мы провели мероприятие для примерно 30 девушек, интересующихся робототехникой и инженерией. Участницы изучили основы робототехники, познакомились с программированием и получили практический STEM-опыт." },
+      "points": [
+        { "en": "Foundations of robotics", "kk": "Робототехника негіздері", "ru": "Основы робототехники" },
+        { "en": "An introduction to programming", "kk": "Бағдарламалауға кіріспе", "ru": "Введение в программирование" },
+        { "en": "Inspiring more girls to enter technology", "kk": "Қыздарды технологияға көбірек тарту", "ru": "Вдохновляем девушек на изучение технологий" }
+      ]
+    },
+    {
+      "id": "educational-outreach",
+      "tag": { "en": "Education", "kk": "Білім", "ru": "Образование" },
+      "title": { "en": "Educational Outreach", "kk": "Білім беру ауқымы", "ru": "Образовательные мероприятия" },
+      "text": { "en": "We work with school students and local communities through educational events, robot demonstrations and STEM activities. We share knowledge and experience to strengthen interest in engineering and modern technology.", "kk": "Мектеп оқушылары мен жергілікті қауымдастықпен білім беру іс-шаралары, робот демонстрациялары және STEM-активтіліктер арқылы жұмыс істейміз. Инженерияға және заманауи технологияға қызығушылықты дамыту үшін білім мен тәжірибемізбен бөлісеміз.", "ru": "Мы работаем со школьниками и местными сообществами через образовательные мероприятия, демонстрации роботов и STEM-активности, делясь знаниями и опытом для развития интереса к инженерии." },
+      "points": [
+        { "en": "Community educational events", "kk": "Қауымдастыққа арналған білім іс-шаралары", "ru": "Образовательные мероприятия для сообщества" },
+        { "en": "Robot demonstrations", "kk": "Робот демонстрациялары", "ru": "Демонстрации роботов" },
+        { "en": "STEM activities", "kk": "STEM-активтіліктер", "ru": "STEM-активности" }
+      ]
+    },
+    {
+      "id": "university-engagement",
+      "tag": { "en": "University", "kk": "Университет", "ru": "Университет" },
+      "title": { "en": "University & STEM Engagement", "kk": "Университет және STEM серіктестігі", "ru": "Взаимодействие с университетами" },
+      "text": { "en": "We conducted interviews with university educators to learn from their professional experience and share useful knowledge with school students. These meetings strengthen the connection between school and university education.", "kk": "Университет мұғалімдерімен кәсіби тәжірибесін үйрену және мектеп оқушыларымен пайдалы білімді бөлісу үшін сұхбат жүргіздік. Бұл кездесулер мектеп пен университет арасындағы байланысты нығайтады.", "ru": "Мы провели интервью с преподавателями университета, чтобы узнать их профессиональный опыт и передать полезные знания школьникам. Такие встречи укрепляют связь между школьным и университетским образованием." },
+      "points": [
+        { "en": "University educator interviews", "kk": "Университет мұғалімдерімен сұхбат", "ru": "Интервью с преподавателями университета" },
+        { "en": "Sharing professional knowledge", "kk": "Кәсіби біліммен бөлісу", "ru": "Передача профессиональных знаний" },
+        { "en": "Connecting education levels", "kk": "Білім деңгейлерін байланыстыру", "ru": "Связь между уровнями образования" }
+      ]
+    },
+    {
+      "id": "mentoring-teams",
+      "tag": { "en": "Mentoring", "kk": "Менторлық", "ru": "Наставничество" },
+      "title": { "en": "Establishing & Mentoring Teams", "kk": "Командаларды құру және менторлық", "ru": "Создание и наставничество команд" },
+      "text": { "en": "Tolqyn founded FTC team Imperium and an FLL team, providing ongoing mentorship in robotics, programming, engineering and FIRST community participation.", "kk": "Tolqyn FTC Imperium командасы мен FLL командасын құрып, робототехника, бағдарламалау, инженерия және FIRST қоғамдастығы бойынша тұрақты менторлық қолдау көрсетеді.", "ru": "Tolqyn создала FTC-команду Imperium и команду FLL, оказывая наставническую поддержку по робототехнике, программированию, инженерии и участию в сообществе FIRST." },
+      "points": [
+        { "en": "Robotics and engineering foundations", "kk": "Робототехника және инженерия негіздері", "ru": "Основы робототехники и инженерии" },
+        { "en": "Programming and practical skills", "kk": "Бағдарламалау және практикалық дағдылар", "ru": "Программирование и практические навыки" },
+        { "en": "Long-term FIRST team development", "kk": "FIRST командасын ұзақмерзімді дамыту", "ru": "Долгосрочное развитие FIRST-команд" }
+      ]
+    },
+    {
+      "id": "international-meetup",
+      "tag": { "en": "International community", "kk": "Халықаралық қоғамдастық", "ru": "Международное сообщество" },
+      "title": { "en": "International FTC Community Meetup", "kk": "Халықаралық FTC кездесуі", "ru": "Международная встреча FTC-команд" },
+      "text": { "en": "We organized an online meeting with about 10 FTC teams and 30–35 participants from different countries. Teams shared experience, discussed challenges and explored Speak for Everyone, a future collaboration initiative.", "kk": "Әртүрлі елдерден келген 10-ға жуық FTC командасы мен 30–35 қатысушыны біріктіретін онлайн-кездесу ұйымдастырдық. Командалар тәжірибе бөлісіп, қиындықтарды талқылап, болашақ Speak for Everyone бірлескен бастамасын қарастырды.", "ru": "Мы организовали онлайн-встречу примерно 10 FTC-команд и 30–35 участников из разных стран. Команды делились опытом, обсуждали трудности и будущую совместную инициативу Speak for Everyone." },
+      "points": [
+        { "en": "International experience exchange", "kk": "Халықаралық тәжірибе алмасу", "ru": "Международный обмен опытом" },
+        { "en": "Discussion of competition challenges", "kk": "Жарыстағы қиындықтарды талқылау", "ru": "Обсуждение трудностей соревнований" },
+        { "en": "Planning future global collaboration", "kk": "Болашақ халықаралық ынтымақтастықты жоспарлау", "ru": "Планирование глобального сотрудничества" }
+      ]
+    },
+    {
+      "id": "our-mission",
+      "tag": { "en": "Our mission", "kk": "Біздің миссиямыз", "ru": "Наша миссия" },
+      "title": { "en": "Our Mission", "kk": "Біздің миссиямыз", "ru": "Наша миссия" },
+      "text": { "en": "We aim not only to develop as a robotics team, but also to create opportunities for others through education, mentoring and international cooperation.", "kk": "Біз тек робототехника командасы ретінде дамып қана қоймай, білім беру, менторлық және халықаралық ынтымақтастық арқылы басқаларға мүмкіндік жасаймыз.", "ru": "Мы развиваемся не только как робототехническая команда, но и создаем возможности для других через образование, наставничество и международное сотрудничество." },
+      "points": [
+        { "en": "Together we learn", "kk": "Бірге үйренеміз", "ru": "Вместе учимся" },
+        { "en": "Together we build", "kk": "Бірге құрастырамыз", "ru": "Вместе создаем" },
+        { "en": "Together we inspire", "kk": "Бірге шабыттандырамыз", "ru": "Вместе вдохновляем" }
+      ]
+    }
+  ]
+}

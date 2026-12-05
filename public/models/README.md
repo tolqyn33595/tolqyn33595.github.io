@@ -1,0 +1,1 @@
+Place the approved Onshape robot export here as `tolqyn-robot.glb`. The Three.js viewer will load this path automatically. Do not substitute a different team's robot.

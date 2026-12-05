@@ -1,0 +1,1 @@
+Place the approved season portfolio PDF and sponsorship proposal here once the team has final versions.
