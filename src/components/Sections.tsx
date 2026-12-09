@@ -111,7 +111,7 @@ export function TeamSection({
                 <Reveal as="li" key={member.id} delay={(index % 4) * 0.07}>
                   <article className="crew-card crew-card--mentor has-photo">
                     <div className="crew-card__photo">
-                      <img src={member.photo} alt={localize(member.name, language)} loading="lazy" />
+                      <MemberPhoto src={member.photo} alt={localize(member.name, language)} />
                     </div>
                     <div className="crew-card__caption">
                       <span className="pill pill--mentor">
@@ -133,7 +133,7 @@ export function TeamSection({
               <article className={cn("crew-card", member.photo && "has-photo")}>
                 <div className="crew-card__photo">
                   {member.photo ? (
-                    <img src={member.photo} alt={localize(member.name, language)} loading="lazy" />
+                    <MemberPhoto src={member.photo} alt={localize(member.name, language)} />
                   ) : (
                     <PhotoPlaceholder />
                   )}
@@ -181,6 +181,15 @@ function PhotoPlaceholder() {
       <span className="photo-placeholder__ring" />
       <TolqynMark />
     </div>
+  );
+}
+
+function MemberPhoto({ src, alt }: { src: string; alt: string }) {
+  return (
+    <>
+      <img className="crew-card__photo-backdrop" src={src} alt="" aria-hidden="true" loading="lazy" draggable={false} />
+      <img className="crew-card__photo-image" src={src} alt={alt} loading="lazy" draggable={false} />
+    </>
   );
 }
 

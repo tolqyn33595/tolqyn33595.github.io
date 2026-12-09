@@ -1315,15 +1315,33 @@ textarea {
 }
 
 .crew-card.has-photo .crew-card__photo {
-  aspect-ratio: auto;
-  background: transparent;
+  aspect-ratio: 4 / 5;
+  background: #071a35;
 }
 
 .crew-card.has-photo .crew-card__photo > img {
-  height: auto;
+  height: 100%;
 }
 
-.crew-card:hover .crew-card__photo > img {
+.crew-card__photo > .crew-card__photo-backdrop {
+  position: absolute;
+  z-index: 0;
+  inset: -8%;
+  width: 116%;
+  height: 116%;
+  object-fit: cover;
+  filter: blur(12px) saturate(0.8) brightness(0.58);
+  transform: scale(1.08);
+}
+
+.crew-card__photo > .crew-card__photo-image {
+  position: relative;
+  z-index: 1;
+  object-fit: contain;
+  filter: saturate(0.96);
+}
+
+.crew-card:hover .crew-card__photo > .crew-card__photo-image {
   transform: none;
 }
 
@@ -1375,11 +1393,7 @@ textarea {
   line-height: 1.55;
 }
 
-.crew-card.has-photo .crew-card__photo > img {
-  filter: saturate(0.92);
-}
-
-.crew-card.has-photo:hover .crew-card__photo > img {
+.crew-card.has-photo:hover .crew-card__photo-image {
   filter: saturate(1.05);
 }
 
@@ -4865,13 +4879,13 @@ a.calendar__event:hover {
   box-shadow: 0 8px 18px rgb(0 0 0 / 0.18);
 }
 
-.crew--mentors li:first-child .crew-card__photo > img {
+.crew--mentors li:first-child .crew-card__photo > .crew-card__photo-image {
   object-fit: contain;
   object-position: center;
 }
 
 @media (max-width: 25rem) {
-  .crew--mentors li:first-child .crew-card__photo > img {
+  .crew--mentors li:first-child .crew-card__photo > .crew-card__photo-image {
     object-position: center;
   }
 }
@@ -4988,12 +5002,12 @@ a.calendar__event:hover {
     aspect-ratio: 4 / 5;
   }
 
-  .crew .crew-card .crew-card__photo > img {
+  .crew .crew-card .crew-card__photo > .crew-card__photo-image {
     object-fit: contain;
     object-position: center;
   }
 
-  .crew-card:hover .crew-card__photo > img {
+  .crew-card:hover .crew-card__photo > .crew-card__photo-image {
     transform: none;
   }
 
@@ -5025,7 +5039,9 @@ a.calendar__event:hover {
     justify-content: flex-start;
     padding: 0.32rem 0.5rem;
     border-radius: 0.75rem;
-    font-size: 0.67rem;
+    color: #baf6ff;
+    font-size: 0.76rem;
+    font-weight: 800;
     line-height: 1.15;
     white-space: normal;
   }
@@ -5035,7 +5051,7 @@ a.calendar__event:hover {
     padding-bottom: 1.5rem;
   }
 
-  .crew-card--mentor .crew-card__photo > img {
+  .crew-card--mentor .crew-card__photo > .crew-card__photo-image {
     object-fit: contain;
     object-position: center;
   }
@@ -5072,7 +5088,9 @@ a.calendar__event:hover {
     justify-content: flex-start;
     padding: 0.3rem 0.45rem;
     border-radius: 0.75rem;
-    font-size: 0.65rem;
+    color: #baf6ff;
+    font-size: 0.74rem;
+    font-weight: 800;
     line-height: 1.15;
     white-space: normal;
   }
