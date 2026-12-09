@@ -112,14 +112,13 @@ export function TeamSection({
                   <article className="crew-card crew-card--mentor has-photo">
                     <div className="crew-card__photo">
                       <img src={member.photo} alt={localize(member.name, language)} loading="lazy" />
-                      <span aria-hidden="true" className="crew-card__shade" />
-                      <div className="crew-card__caption">
-                        <span className="pill pill--mentor">
-                          <HeartHandshake aria-hidden="true" />
-                          {language === "kk" ? "Ментор" : language === "ru" ? "Ментор команды" : "Team mentor"}
-                        </span>
-                        <h3>{localize(member.name, language)}</h3>
-                      </div>
+                    </div>
+                    <div className="crew-card__caption">
+                      <span className="pill pill--mentor">
+                        <HeartHandshake aria-hidden="true" />
+                        {language === "kk" ? "Ментор" : language === "ru" ? "Ментор команды" : "Team mentor"}
+                      </span>
+                      <h3>{localize(member.name, language)}</h3>
                     </div>
                   </article>
                 </Reveal>
@@ -138,17 +137,16 @@ export function TeamSection({
                   ) : (
                     <PhotoPlaceholder />
                   )}
-                  <span aria-hidden="true" className="crew-card__shade" />
-                  <div className="crew-card__caption">
-                    {localize(member.role, language) && (
-                      <span className={cn("pill", member.captain && "pill--captain")}>
-                        {member.captain && <Crown aria-hidden="true" />}
-                        {localize(member.role, language)}
-                      </span>
-                    )}
-                    <h3>{localize(member.name, language)}</h3>
-                  </div>
                   {editMode && <CardActions labels={text.edit} onEdit={() => onEdit(member)} onRemove={() => onRemove(member.id)} />}
+                </div>
+                <div className="crew-card__caption">
+                  {localize(member.role, language) && (
+                    <span className={cn("pill", member.captain && "pill--captain")}>
+                      {member.captain && <Crown aria-hidden="true" />}
+                      {localize(member.role, language)}
+                    </span>
+                  )}
+                  <h3>{localize(member.name, language)}</h3>
                 </div>
                 {localize(member.bio, language) && <p className="crew-card__bio">{localize(member.bio, language)}</p>}
               </article>

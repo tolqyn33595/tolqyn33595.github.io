@@ -33,11 +33,7 @@ function PageFace({
 }) {
   if (!page) return <div className="paper paper--none" />;
   if (page.kind === "image" && page.src) {
-    return (
-      <div className="paper paper--pdf">
-        <img src={page.src} alt={`${labels.coverTitle}, ${page.index + 1}`} draggable={false} />
-      </div>
-    );
+    return <PortfolioImage page={page} label={`${labels.coverTitle}, ${page.index + 1}`} />;
   }
   if (page.kind === "cover") {
     return (
@@ -76,6 +72,24 @@ function PageFace({
       )}
       {layout === 2 && <Placeholder widths={[88, 64]} />}
       <span className="paper__number">{page.index + 1}</span>
+    </div>
+  );
+}
+
+/** A failed image must never leave an unexplained white page in an in-app browser. */
+function PortfolioImage({ page, label }: { page: Page & { src?: string }; label: string }) {
+  const [failed, setFailed] = useState(false);
+
+  return (
+    <div className={cn("paper paper--pdf", failed && "paper--pdf-error")}>
+      {failed ? (
+        <div className="paper__error" role="status">
+          <span>{page.index + 1}</span>
+          <p>{label}</p>
+        </div>
+      ) : (
+        <img src={page.src} alt={label} draggable={false} onError={() => setFailed(true)} />
+      )}
     </div>
   );
 }

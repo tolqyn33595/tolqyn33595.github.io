@@ -1,12 +1,46 @@
-import { FileDown } from "lucide-react";
+import { useState, type MouseEvent } from "react";
+import { Check, FileDown, LoaderCircle } from "lucide-react";
 import { team, type Content } from "../content";
 import { Flipbook } from "./Flipbook";
 import { ButtonLink, Container, Heading, Reveal } from "./ui";
 
 export function PortfolioSection({ text }: { text: Content }) {
+  const [downloadState, setDownloadState] = useState<"idle" | "loading" | "done">("idle");
+
+  const downloadPortfolio = async (event: MouseEvent<HTMLAnchorElement>) => {
+    if (!team.portfolioUrl || downloadState === "loading") return;
+    event.preventDefault();
+    setDownloadState("loading");
+
+    try {
+      const response = await fetch(team.portfolioUrl);
+      if (!response.ok) throw new Error(`Portfolio download failed: ${response.status}`);
+      const blobUrl = URL.createObjectURL(await response.blob());
+      const link = document.createElement("a");
+      link.href = blobUrl;
+      link.download = `TOLQYN-${team.number}-Portfolio.pdf`;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(blobUrl), 30_000);
+      setDownloadState("done");
+      window.setTimeout(() => setDownloadState("idle"), 2_000);
+    } catch {
+      // Some embedded browsers block Blob downloads. Opening the real file is the last fallback.
+      window.open(team.portfolioUrl, "_blank", "noopener,noreferrer");
+      setDownloadState("idle");
+    }
+  };
+
   const download = (
     <>
-      <FileDown aria-hidden="true" />
+      {downloadState === "loading" ? (
+        <LoaderCircle className="portfolio-download__spinner" aria-hidden="true" />
+      ) : downloadState === "done" ? (
+        <Check aria-hidden="true" />
+      ) : (
+        <FileDown aria-hidden="true" />
+      )}
       {text.downloadPortfolio}
       <span className="pdf-chip">PDF</span>
     </>
@@ -34,7 +68,12 @@ export function PortfolioSection({ text }: { text: Content }) {
           />
           <div className="portfolio-download">
             {team.portfolioUrl ? (
-              <ButtonLink href={team.portfolioUrl} download={`TOLQYN-${team.number}-Portfolio.pdf`}>
+              <ButtonLink
+                href={team.portfolioUrl}
+                download={`TOLQYN-${team.number}-Portfolio.pdf`}
+                onClick={downloadPortfolio}
+                aria-busy={downloadState === "loading"}
+              >
                 {download}
               </ButtonLink>
             ) : (

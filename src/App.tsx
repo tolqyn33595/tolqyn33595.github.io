@@ -173,6 +173,31 @@ function App() {
   }, [language]);
 
   useEffect(() => {
+    const scrollToLinkedSection = () => {
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      if (!id) return;
+      // The first native hash jump can happen before React has mounted the sections.
+      window.requestAnimationFrame(() =>
+        window.requestAnimationFrame(() => {
+          const target = document.getElementById(id);
+          if (!target) return;
+          const root = document.documentElement;
+          const previousBehavior = root.style.scrollBehavior;
+          root.style.scrollBehavior = "auto";
+          target.scrollIntoView({ block: "start" });
+          window.requestAnimationFrame(() => {
+            root.style.scrollBehavior = previousBehavior;
+          });
+        }),
+      );
+    };
+
+    scrollToLinkedSection();
+    window.addEventListener("hashchange", scrollToLinkedSection);
+    return () => window.removeEventListener("hashchange", scrollToLinkedSection);
+  }, []);
+
+  useEffect(() => {
     if (!modal) return;
     const onKey = (event: KeyboardEvent) =>
       event.key === "Escape" && setModal(null);
