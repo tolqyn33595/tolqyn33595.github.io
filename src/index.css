@@ -4964,7 +4964,11 @@ a.calendar__event:hover {
   }
 
   .crew-card__photo {
-    aspect-ratio: 4 / 4.65;
+    aspect-ratio: 4 / 3;
+  }
+
+  .crew-card__photo > img {
+    object-position: center 22%;
   }
 
   .crew-card:not(.crew-card--mentor) .crew-card__caption {
@@ -4987,7 +4991,7 @@ a.calendar__event:hover {
   }
 
   .crew-card--mentor .crew-card__photo {
-    aspect-ratio: 1;
+    aspect-ratio: 4 / 3;
   }
 
   .crew-card--mentor .crew-card__photo > img {
