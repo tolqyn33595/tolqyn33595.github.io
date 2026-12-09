@@ -1314,8 +1314,17 @@ textarea {
   transition: transform 0.6s var(--ease);
 }
 
+.crew-card.has-photo .crew-card__photo {
+  aspect-ratio: auto;
+  background: transparent;
+}
+
+.crew-card.has-photo .crew-card__photo > img {
+  height: auto;
+}
+
 .crew-card:hover .crew-card__photo > img {
-  transform: scale(1.05);
+  transform: none;
 }
 
 .crew-card__shade {
@@ -1446,7 +1455,7 @@ textarea {
   }
 
   .crew {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 1.25rem;
   }
 }
@@ -4828,7 +4837,8 @@ a.calendar__event:hover {
 }
 
 .crew--mentors {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 12rem));
+  justify-content: start;
   margin-top: 0;
 }
 
@@ -4960,12 +4970,22 @@ a.calendar__event:hover {
     margin-top: 2rem;
   }
 
+  .crew {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .crew--mentors {
+    grid-template-columns: repeat(2, minmax(0, 8.5rem));
+    justify-content: center;
+  }
+
   .crew-card {
     padding: 0.35rem;
   }
 
   .crew-card__photo {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 4 / 5;
   }
 
   .crew .crew-card .crew-card__photo > img {
@@ -4994,10 +5014,6 @@ a.calendar__event:hover {
   .mentors {
     margin-top: 2rem;
     padding-bottom: 1.5rem;
-  }
-
-  .crew-card--mentor .crew-card__photo {
-    aspect-ratio: 4 / 3;
   }
 
   .crew-card--mentor .crew-card__photo > img {
