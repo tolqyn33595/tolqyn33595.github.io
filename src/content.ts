@@ -17,6 +17,10 @@ export const team = {
   captainWhatsApp: "77718462689",
   /** Set to the PDF path (e.g. "/documents/tolqyn-portfolio.pdf") once the team approves it. */
   portfolioUrl: asset("documents/tolqyn-portfolio-v3.pdf") as string | null,
+  /** Static page images keep the flipbook reliable inside mobile and in-app browsers. */
+  portfolioPages: Array.from({ length: 10 }, (_, index) =>
+    asset(`documents/portfolio-pages-v3/page-${String(index).padStart(2, "0")}.jpg`),
+  ),
   /**
    * Set to the robot model (e.g. "/models/tolqyn-robot.glb", exported from Onshape as GLB) once the CAD is ready.
    * The robot then replaces the whale on the first screen and appears in the Robot section viewer.

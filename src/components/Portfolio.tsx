@@ -21,6 +21,7 @@ export function PortfolioSection({ text }: { text: Content }) {
         <Reveal delay={0.08}>
           <Flipbook
             pdfUrl={team.portfolioUrl}
+            pageUrls={team.portfolioPages}
             teamNumber={team.number}
             labels={{
               prev: text.prevPage,

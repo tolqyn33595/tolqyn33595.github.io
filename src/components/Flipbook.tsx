@@ -1,13 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Download, Expand, Hand } from "lucide-react";
-import type { PDFDocumentProxy } from "pdfjs-dist";
 import { cn } from "../lib";
 import { Placeholder, TolqynMark } from "./ui";
 
-type Page = { key: string; kind: "cover" | "blank" | "back" | "pdf"; index: number };
+type Page = { key: string; kind: "cover" | "blank" | "back" | "image"; index: number; src?: string };
 type Labels = { prev: string; next: string; fullscreen: string; download: string; hint: string; coverTitle: string };
 
-const A4_RATIO = 1 / Math.SQRT2;
+const PORTFOLIO_RATIO = 989 / 1280;
 const TURN_MS = 750;
 
 // Shown until the team publishes the real PDF: a designed cover, empty pages and a back cover,
@@ -21,62 +20,22 @@ const demoPages: Page[] = [
 
 /* ───────────── PDF rendering (pdf.js is only downloaded when a PDF is set) ───────────── */
 
-const pageImages = new Map<string, Promise<string>>();
-
-function renderPdfPage(pdf: PDFDocumentProxy, index: number, width: number) {
-  const pixels = Math.min(1800, Math.round(width * Math.min(window.devicePixelRatio || 1, 2)));
-  const bucket = Math.ceil(pixels / 200) * 200; // re-render only when the size changes noticeably
-  const key = `${pdf.fingerprints[0]}:${index}:${bucket}`;
-  let job = pageImages.get(key);
-  if (!job) {
-    job = (async () => {
-      const page = await pdf.getPage(index + 1);
-      const base = page.getViewport({ scale: 1 });
-      const viewport = page.getViewport({ scale: bucket / base.width });
-      const canvas = document.createElement("canvas");
-      canvas.width = Math.round(viewport.width);
-      canvas.height = Math.round(viewport.height);
-      await page.render({ canvas, viewport }).promise;
-      return canvas.toDataURL("image/jpeg", 0.9);
-    })();
-    pageImages.set(key, job);
-  }
-  return job;
-}
-
-function PdfPage({ pdf, index, width }: { pdf: PDFDocumentProxy; index: number; width: number }) {
-  const [image, setImage] = useState<{ key: string; src: string } | null>(null);
-  const key = `${index}:${Math.round(width)}`;
-  useEffect(() => {
-    let alive = true;
-    renderPdfPage(pdf, index, width).then((src) => alive && setImage({ key, src }), () => undefined);
-    return () => {
-      alive = false;
-    };
-  }, [pdf, index, width, key]);
-  return image ? <img src={image.src} alt="" draggable={false} /> : <span className="paper__loading" />;
-}
-
 /* ───────────── Page faces ───────────── */
 
 function PageFace({
   page,
-  pdf,
-  width,
   labels,
   teamNumber,
 }: {
   page: Page | undefined;
-  pdf: PDFDocumentProxy | null;
-  width: number;
   labels: Labels;
   teamNumber: string;
 }) {
   if (!page) return <div className="paper paper--none" />;
-  if (page.kind === "pdf" && pdf) {
+  if (page.kind === "image" && page.src) {
     return (
       <div className="paper paper--pdf">
-        <PdfPage pdf={pdf} index={page.index} width={width} />
+        <img src={page.src} alt={`${labels.coverTitle}, ${page.index + 1}`} draggable={false} />
       </div>
     );
   }
@@ -128,38 +87,31 @@ type Turn = { dir: "next" | "prev" } | null;
 const toSpread = (page: number) => Math.floor((page + 1) / 2);
 const fromSpread = (spread: number) => (spread === 0 ? 0 : spread * 2 - 1);
 
-export function Flipbook({ pdfUrl, labels, teamNumber }: { pdfUrl: string | null; labels: Labels; teamNumber: string }) {
+export function Flipbook({
+  pdfUrl,
+  pageUrls,
+  labels,
+  teamNumber,
+}: {
+  pdfUrl: string | null;
+  pageUrls: string[];
+  labels: Labels;
+  teamNumber: string;
+}) {
   const rootRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const pointer = useRef<{ x: number; y: number } | null>(null);
   const turnDone = useRef(true);
-  const [pdf, setPdf] = useState<PDFDocumentProxy | null>(null);
-  const [ratio, setRatio] = useState(A4_RATIO);
   const [stage, setStage] = useState({ width: 0, maxHeight: 600 });
   const [page, setPage] = useState(0);
   const [turn, setTurn] = useState<Turn>(null);
 
   useEffect(() => {
-    if (!pdfUrl) return;
-    let cancelled = false;
-    let task: { destroy: () => Promise<void> } | null = null;
-    (async () => {
-      const [pdfjs, worker] = await Promise.all([import("pdfjs-dist"), import("pdfjs-dist/build/pdf.worker.min.mjs?url")]);
-      pdfjs.GlobalWorkerOptions.workerSrc = worker.default;
-      const loading = pdfjs.getDocument({ url: pdfUrl });
-      task = loading;
-      const doc = await loading.promise;
-      if (cancelled) return;
-      const first = (await doc.getPage(1)).getViewport({ scale: 1 });
-      setRatio(first.width / first.height);
-      setPdf(doc);
-      setPage(0);
-    })().catch(() => undefined);
-    return () => {
-      cancelled = true;
-      void task?.destroy();
-    };
-  }, [pdfUrl]);
+    pageUrls.forEach((src) => {
+      const image = new Image();
+      image.src = src;
+    });
+  }, [pageUrls]);
 
   useEffect(() => {
     const element = stageRef.current;
@@ -182,14 +134,20 @@ export function Flipbook({ pdfUrl, labels, teamNumber }: { pdfUrl: string | null
     };
   }, []);
 
-  const pages = pdf ? Array.from({ length: pdf.numPages }, (_, i): Page => ({ key: `pdf-${i}`, kind: "pdf", index: i })) : demoPages;
+  const pages = pageUrls.length
+    ? pageUrls.map((src, index): Page => ({ key: `image-${index}`, kind: "image", index, src }))
+    : demoPages;
   const total = pages.length;
   const spreadMode = stage.width >= 720;
   const pageWidth = Math.max(
     120,
-    Math.floor(spreadMode ? Math.min(stage.width / 2, stage.maxHeight * ratio) : Math.min(stage.width, stage.maxHeight * ratio)),
+    Math.floor(
+      spreadMode
+        ? Math.min(stage.width / 2, stage.maxHeight * PORTFOLIO_RATIO)
+        : Math.min(stage.width, stage.maxHeight * PORTFOLIO_RATIO),
+    ),
   );
-  const pageHeight = Math.round(pageWidth / ratio);
+  const pageHeight = Math.round(pageWidth / PORTFOLIO_RATIO);
 
   const spread = toSpread(page);
   const canNext = spreadMode ? spread * 2 + 1 < total : page < total - 1;
@@ -225,9 +183,7 @@ export function Flipbook({ pdfUrl, labels, teamNumber }: { pdfUrl: string | null
     return () => window.clearTimeout(timer);
   }, [turn, finishTurn]);
 
-  const face = (index: number) => (
-    <PageFace page={pages[index]} pdf={pdf} width={pageWidth} labels={labels} teamNumber={teamNumber} />
-  );
+  const face = (index: number) => <PageFace page={pages[index]} labels={labels} teamNumber={teamNumber} />;
 
   // What sits under the turning leaf, and what the leaf shows on each side.
   let left: number | null = null;
@@ -347,7 +303,7 @@ export function Flipbook({ pdfUrl, labels, teamNumber }: { pdfUrl: string | null
         >
           <Expand aria-hidden="true" />
         </button>
-        {pdf && pdfUrl && (
+        {pdfUrl && (
           <a className="round-button" href={pdfUrl} download aria-label={labels.download} title={labels.download}>
             <Download aria-hidden="true" />
           </a>
